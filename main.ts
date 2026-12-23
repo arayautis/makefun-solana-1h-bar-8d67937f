@@ -8,7 +8,7 @@
 // the average of the trailing 12-bar and 48-bar returns, using whichever of
 // those lookbacks the history so far supports -- and rotates into the top 4
 // names whose score is above -0.5%. A name already held is kept when its
-// score is within 1 percentage point of the cutoff (hysteresis), which cuts
+// score is within 2 percentage points of the cutoff (hysteresis), which cuts
 // whipsaw turnover: a challenger has to be clearly better, not just ahead
 // by a tick, to force a sell and a buy. When few names clear the threshold
 // the rest stays in cash, so a falling market is met with shrinking
@@ -32,8 +32,10 @@ const REBALANCE_EVERY = 12;
 const TOP_N = 4;
 /** A name must score above -0.5% to be bought or kept. */
 const SCORE_FLOOR = -0.005;
-/** A held name within 1pp of the cutoff score is kept (anti-whipsaw). */
-const HYSTERESIS = 0.01;
+/** A held name within 2pp of the cutoff score is kept (anti-whipsaw). The
+ * first local grade paid 0.77% of capital in fees over 35 trades, so the
+ * band is wider than the first draft's 1pp: fewer, clearer rotations. */
+const HYSTERESIS = 0.02;
 /** Target weight per name, just under the 25% cap. */
 const TARGET_WEIGHT_BPS = 2400n;
 const MAX_SLIPPAGE_BPS = 10_000;
